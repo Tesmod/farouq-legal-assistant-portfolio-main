@@ -1,0 +1,177 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-ink: var(--ink);
+  --color-deep: var(--deep);
+  --color-raised: var(--raised);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-parchment: var(--parchment);
+  --color-mist: var(--mist);
+  --color-slate: var(--slate);
+  --color-success: var(--success);
+  --font-display: "Newsreader", Georgia, serif;
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --ease-file: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  /* Case File palette — the only colours used on the site */
+  --ink: #0b1f3a;
+  --deep: #12305a;
+  --raised: #1b4073;
+  --gold: #c9a961;
+  --gold-soft: rgba(201, 169, 97, 0.25);
+  --parchment: #f5f1e8;
+  --mist: #c9d2e0;
+  --slate: #1a2433;
+  --success: #3f8f6b;
+  --notch: 14px;
+
+  --radius: 2px;
+  --background: var(--ink);
+  --foreground: var(--parchment);
+  --card: var(--raised);
+  --card-foreground: var(--parchment);
+  --popover: var(--deep);
+  --popover-foreground: var(--parchment);
+  --primary: var(--gold);
+  --primary-foreground: var(--ink);
+  --secondary: var(--deep);
+  --secondary-foreground: var(--parchment);
+  --muted: var(--deep);
+  --muted-foreground: var(--mist);
+  --accent: var(--raised);
+  --accent-foreground: var(--parchment);
+  --destructive: #e08a7a;
+  --destructive-foreground: var(--ink);
+  --border: var(--gold-soft);
+  --input: var(--gold-soft);
+  --ring: var(--gold);
+  --chart-1: var(--gold); --chart-2: var(--mist); --chart-3: var(--raised); --chart-4: var(--success); --chart-5: var(--deep);
+  --sidebar: var(--deep); --sidebar-foreground: var(--parchment); --sidebar-primary: var(--gold); --sidebar-primary-foreground: var(--ink);
+  --sidebar-accent: var(--raised); --sidebar-accent-foreground: var(--parchment); --sidebar-border: var(--gold-soft); --sidebar-ring: var(--gold);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; font-weight: 400; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+/* Signature folded-corner shape */
+@utility notch {
+  clip-path: polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, 0 100%);
+  border-radius: 2px;
+}
+@utility notch-sm {
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+}
+@utility docket {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 11px;
+}
+@utility ledger {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 39px, var(--gold-soft) 39px 40px);
+}
+@utility sweep {
+  position: relative;
+  &::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 6px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 400ms var(--ease-file); }
+  &:hover::after, &:focus-visible::after { transform: scaleX(1); }
+}
+@utility draw-icon {
+  & path, & line, & polyline, & rect, & circle { stroke-dasharray: 80; stroke-dashoffset: 0; }
+  &:hover path, &:hover line, &:hover polyline, &:hover rect, &:hover circle,
+  .group:hover & path, .group:hover & line, .group:hover & polyline, .group:hover & rect, .group:hover & circle { animation: icon-draw 700ms var(--ease-file); }
+}
+@keyframes icon-draw { from { stroke-dashoffset: 80; } to { stroke-dashoffset: 0; } }
+@keyframes pulse-dot { 0%, 100% { box-shadow: 0 0 0 0 rgba(63, 143, 107, 0.6); } 50% { box-shadow: 0 0 0 6px rgba(63, 143, 107, 0); } }
+@utility pulse-dot { animation: pulse-dot 2s infinite; }
